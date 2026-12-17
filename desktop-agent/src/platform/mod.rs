@@ -14,6 +14,10 @@ pub mod windows;
 
 /// Normalized clipboard item captured from or written to the OS clipboard.
 #[derive(Debug, Clone)]
+#[cfg_attr(
+    not(any(target_os = "macos", target_os = "windows")),
+    expect(dead_code, reason = "native adapters only run on macOS and Windows")
+)]
 pub enum ClipboardContent {
     Text(String),
     Image { format: ImageFormat, bytes: Vec<u8> },

@@ -10,6 +10,10 @@ use crate::state::{AppState, CallUiPhase, TransferStatus};
 
 /// Actions emitted from the native macOS menu bar or Windows system tray.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(
+    not(any(target_os = "macos", target_os = "windows")),
+    expect(dead_code, reason = "native adapters only run on macOS and Windows")
+)]
 pub enum TrayAction {
     OpenHub,
     OpenDevices,
@@ -45,6 +49,10 @@ pub enum MenuPhase {
 
 /// Snapshot of one paired device for the Connected Devices submenu.
 #[derive(Debug, Clone)]
+#[cfg_attr(
+    not(any(target_os = "macos", target_os = "windows")),
+    expect(dead_code, reason = "native adapters only run on macOS and Windows")
+)]
 pub struct MenuDeviceEntry {
     pub device_id: DeviceId,
     pub name: String,
@@ -55,6 +63,10 @@ pub struct MenuDeviceEntry {
 
 /// Live snapshot used identically by macOS AppKit menu bar and Windows system tray.
 #[derive(Debug, Clone)]
+#[cfg_attr(
+    not(any(target_os = "macos", target_os = "windows")),
+    expect(dead_code, reason = "native adapters only run on macOS and Windows")
+)]
 pub struct MenuSnapshot {
     pub status_line: String,
     pub online_count: usize,
