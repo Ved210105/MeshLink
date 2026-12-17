@@ -2,17 +2,11 @@
 //!
 //! Isolated under `desktop-agent/src/platform/` so every UI module stays `#![forbid(unsafe_code)]`.
 
-use std::num::NonZeroU32;
 use std::sync::Arc;
 
 use egui_glow::glow;
-use glutin::config::ConfigTemplateBuilder;
-use glutin::context::{ContextApi, ContextAttributesBuilder, PossiblyCurrentContext};
-use glutin::display::{Display, DisplayApiPreference, GetGlDisplay};
-use glutin::prelude::*;
-use glutin::surface::{Surface, SurfaceAttributesBuilder, WindowSurface};
-use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
-use winit::dpi::LogicalSize;
+use glutin::context::PossiblyCurrentContext;
+use glutin::surface::{Surface, WindowSurface};
 use winit::event_loop::ActiveEventLoop;
 use winit::window::Window;
 
@@ -42,11 +36,39 @@ pub struct GlWindowOptions<'a> {
     pub transparent: bool,
 }
 
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+pub fn create_gl_window(
+    _: &ActiveEventLoop,
+    opts: GlWindowOptions<'_>,
+) -> Result<GlWindowSurface, String> {
+    let _ = (
+        opts.title,
+        opts.width,
+        opts.height,
+        opts.min_width,
+        opts.min_height,
+        opts.maximized,
+        opts.transparent,
+        opts.unified_titlebar,
+    );
+    Err("OpenGL window creation is only supported on macOS and Windows".to_string())
+}
+
+#[cfg(any(target_os = "macos", target_os = "windows"))]
 /// Create the winit window + OpenGL context without panicking if no GL config is available.
 pub fn create_gl_window(
     event_loop: &ActiveEventLoop,
     opts: GlWindowOptions<'_>,
 ) -> Result<GlWindowSurface, String> {
+    use glutin::config::ConfigTemplateBuilder;
+    use glutin::context::{ContextApi, ContextAttributesBuilder};
+    use glutin::display::{Display, DisplayApiPreference, GetGlDisplay};
+    use glutin::prelude::*;
+    use glutin::surface::SurfaceAttributesBuilder;
+    use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
+    use std::num::NonZeroU32;
+    use winit::dpi::LogicalSize;
+
     let title = opts.title;
     #[allow(unused_mut)]
     let mut attrs = Window::default_attributes()
@@ -124,12 +146,6 @@ pub fn create_gl_window(
         let window = glutin_winit::finalize_window(event_loop, attrs, &gl_config)
             .map_err(|e| format!("finalize_window: {e}"))?;
         (window, gl_config)
-    };
-
-    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-    let (window, gl_config) = {
-        let _ = (attrs, raw_display);
-        return Err("OpenGL window creation is only supported on macOS and Windows".to_string());
     };
 
     let raw_handle = window
