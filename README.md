@@ -4,7 +4,9 @@
 No cloud, no account, no server: your Mac, Windows PC, Android phone and Android tablet talk to each
 other directly over the local network, and every link is end-to-end encrypted.
 
-> Screenshots / demo video: _add here_
+![MeshLink desktop hub on macOS: connection status, quick actions and the device roster](docs/screenshots/meshlink-desktop-hub.png)
+
+<sub>Desktop hub on macOS (egui, dark theme). Android phone and tablet screenshots coming soon.</sub>
 
 ## What it does
 
