@@ -1,5 +1,4 @@
 //! One deterministic sample of every v1 message type (shared by golden + roundtrip tests).
-#![allow(dead_code)]
 
 use meshlink_proto::msg::*;
 use meshlink_proto::{BBytes, BStr, BVec, ClipId, DeviceId, Message};
