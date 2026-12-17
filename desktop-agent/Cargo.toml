@@ -1,0 +1,109 @@
+[package]
+name = "meshlink-agent"
+description = "MeshLink native desktop agent for macOS (Apple Silicon) and Windows 11 (x86_64)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+meshlink-proto.workspace = true
+meshlink-crypto.workspace = true
+meshlink-engine.workspace = true
+serde.workspace = true
+postcard.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "sync", "time", "macros"] }
+mdns-sd = "0.13"
+qrcode = { version = "0.14", default-features = false }
+winit = "0.30"
+egui = "0.31"
+egui-winit = { version = "0.31", default-features = false }
+egui_glow = { version = "0.31", default-features = false, features = ["winit"] }
+glutin = "0.32"
+raw-window-handle = "0.6"
+btleplug = "0.11"
+futures = "0.3"
+uuid = "1"
+png.workspace = true
+sha2.workspace = true
+data-encoding.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+glutin-winit = "0.5"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = [
+    "NSArray",
+    "NSBundle",
+    "NSData",
+    "NSError",
+    "NSString",
+    "NSObject",
+    "NSAppleEventManager",
+    "NSGeometry",
+    "NSNotification",
+    "NSObjCRuntime",
+    "NSURL",
+] }
+objc2-app-kit = { version = "0.3", features = [
+    "NSApplication",
+    "NSPasteboard",
+    "NSPasteboardItem",
+    "NSBitmapImageRep",
+    "NSImageRep",
+    "NSStatusBar",
+    "NSStatusItem",
+    "NSStatusBarButton",
+    "NSImage",
+    "NSMenu",
+    "NSMenuItem",
+    "NSEvent",
+    "NSButton",
+    "NSControl",
+    "NSView",
+    "NSResponder",
+    "NSWindow",
+    "NSAppearance",
+    "NSWorkspace",
+    "NSRunningApplication",
+    "NSOpenPanel",
+    "NSSavePanel",
+    "NSPanel",
+    "NSCell",
+] }
+security-framework = "3"
+block2 = "0.6"
+objc2-user-notifications = { version = "0.3", default-features = false, features = [
+    "std",
+    "block2",
+    "UNNotification",
+    "UNNotificationAttachment",
+    "UNNotificationContent",
+    "UNNotificationRequest",
+    "UNNotificationResponse",
+    "UNNotificationSettings",
+    "UNNotificationTrigger",
+    "UNUserNotificationCenter",
+] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+tray-icon = "0.21"
+muda = "0.17"
+windows = { version = "0.61", features = [
+    "ApplicationModel_Calls",
+    "Devices_Bluetooth",
+    "Devices_Enumeration",
+    "Foundation_Collections",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_DataExchange",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Memory",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_Security_Cryptography",
+    "Win32_System_Registry",
+] }

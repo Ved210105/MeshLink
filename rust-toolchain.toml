@@ -1,0 +1,7 @@
+[toolchain]
+channel = "1.100.0"
+components = ["rustfmt", "clippy"]
+# Supported targets only: Apple Silicon macOS, x86_64 Windows 11, Android (Phase 2 FFI).
+# Intel macOS and Windows-on-ARM are intentionally not supported.
+targets = ["aarch64-apple-darwin", "x86_64-pc-windows-msvc", "aarch64-linux-android", "x86_64-linux-android"]
+profile = "minimal"

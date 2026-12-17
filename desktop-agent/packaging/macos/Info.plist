@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>dev.meshlink.agent</string>
+    <key>CFBundleName</key>
+    <string>MeshLink</string>
+    <key>CFBundleExecutable</key>
+    <string>meshlink-agent</string>
+    <key>CFBundleVersion</key>
+    <string>0.1.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>LSEnvironment</key>
+    <dict>
+        <key>MallocSpaceEfficient</key>
+        <string>1</string>
+        <key>MallocMaxMagazines</key>
+        <string>1</string>
+    </dict>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>MeshLink uses Bluetooth for hands-free cellular call audio and to wake your phone's local hotspot when off Wi-Fi.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>MeshLink uses the microphone so you can talk on your phone's calls from this Mac. It is used only during a call.</string>
+    <key>NSLocationUsageDescription</key>
+    <string>MeshLink uses Wi-Fi SSID discovery to join your phone's peer-to-peer hotspot.</string>
+</dict>
+</plist>

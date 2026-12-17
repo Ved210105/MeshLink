@@ -1,0 +1,22 @@
+# Build output (publish binaries via GitHub Releases, not git)
+/target/
+/dist/
+**/build/
+.gradle/
+android-app/.kotlin/
+*.apk
+*.aab
+*.dmg
+
+# Secrets and machine-local config: never commit
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.env*
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/

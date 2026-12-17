@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Generated UniFFI bindings guard java.lang.ref.Cleaner with runtime reflection fallback -->
+    <issue id="NewApi">
+        <ignore path="**/uniffi/meshlink_ffi/meshlink_ffi.kt" />
+    </issue>
+</lint>

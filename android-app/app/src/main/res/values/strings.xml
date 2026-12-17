@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MeshLink</string>
+    <string name="share_label">Copy to MeshLink</string>
+    <string name="qs_tile_label">Send Clipboard</string>
+    <string name="send_files_label">Send to MeshLink devices</string>
+    <string name="home_widget_label">MeshLink</string>
+    <string name="home_widget_description">Mesh status, clipboard, devices, alerts and quick actions. Resize it: the layout follows the size.</string>
+    <string name="home_widget_config_title">Widget setup</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget tokens (docs/design-system.md §1, §8). Night values in values-night. -->
+<resources>
+    <color name="widget_surface">#FFFFFFFF</color>
+    <color name="widget_glass">#E6F7F7FA</color>
+    <color name="widget_stroke">#1A000000</color>
+    <color name="widget_sheen">#59FFFFFF</color>
+    <color name="widget_text">#FF1D1D1F</color>
+    <color name="widget_text_secondary">#FF6E6E73</color>
+    <color name="widget_text_tertiary">#FF8E8E93</color>
+    <dimen name="widget_radius">22dp</dimen>
+</resources>

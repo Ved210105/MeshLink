@@ -1,0 +1,21 @@
+[package]
+name = "meshlink-engine"
+description = "MeshLink async session engine (tokio current_thread), zstd/WebP compression, clip dedupe, peer table."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+meshlink-proto.workspace = true
+meshlink-crypto.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "io-util", "sync", "time", "macros"] }
+zstd.workspace = true
+image-webp.workspace = true
+png.workspace = true
+serde = { workspace = true, features = ["std"] }
+postcard.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+zune-jpeg = "0.5.15"

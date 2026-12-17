@@ -1,0 +1,5 @@
+# Static CRT on Windows 11 (x86_64-pc-windows-msvc) so no VC++ redistributable is needed.
+# /IGNORE:4099 silences "PDB not found" notes for Microsoft's own static CRT objects
+# (they ship without debug symbols; harmless, but surfaced as warnings by rustc).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static", "-C", "link-arg=/IGNORE:4099"]

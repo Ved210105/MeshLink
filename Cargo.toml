@@ -1,0 +1,49 @@
+[workspace]
+resolver = "2"
+members = [
+    "core-protocol/crates/meshlink-proto",
+    "core-protocol/crates/meshlink-crypto",
+    "core-protocol/crates/meshlink-engine",
+    "core-protocol/crates/meshlink-ffi",
+    "desktop-agent",
+]
+# cargo-fuzz targets live outside the workspace (they need nightly + libFuzzer).
+exclude = ["core-protocol/fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+meshlink-proto = { path = "core-protocol/crates/meshlink-proto" }
+meshlink-crypto = { path = "core-protocol/crates/meshlink-crypto" }
+meshlink-engine = { path = "core-protocol/crates/meshlink-engine" }
+
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+postcard = { version = "1.1", default-features = false, features = ["alloc"] }
+thiserror = "2"
+sha2 = "0.10"
+hmac = "0.12"
+blake2 = "0.10"
+aes-gcm = "0.10"
+data-encoding = "2"
+getrandom = "0.3"
+snow = "0.10"
+tokio = { version = "1", default-features = false }
+zstd = { version = "0.14", default-features = false }
+image-webp = "0.2"
+png = "0.18"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Image codecs are unusably slow unoptimised; keep tests fast.
+[profile.dev.package."*"]
+opt-level = 2

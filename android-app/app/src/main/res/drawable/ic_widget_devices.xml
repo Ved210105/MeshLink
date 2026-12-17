@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from MeshIcons.Devices for home-screen widgets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M14,16 H4 C3.2,16,2.5,15.3,2.5,14.5 V6.5 C2.5,5.7,3.2,5,4,5 H16 C16.8,5,17.5,5.7,17.5,6.5 V8 M1.5,18.5 H14 M17.7,9.5 H20.3 C21.8,9.5,21.8,9.5,21.8,11 V18.5 C21.8,20,21.8,20,20.3,20 H17.7 C16.2,20,16.2,20,16.2,18.5 V11 C16.2,9.5,16.2,9.5,17.7,9.5 Z M18.3,17.8 H19.7"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
+</vector>

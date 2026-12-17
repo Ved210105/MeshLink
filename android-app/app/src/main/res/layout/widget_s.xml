@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: MeshLink home-screen widget (RemoteViews-safe views only).
+     Lint ignores are deliberate: RemoteViews before API 31 has no Space (spacers are empty
+     FrameLayouts) and cannot tint compound drawables; the two-page flipper doubles the view count. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" tools:ignore="UseCompoundDrawables,UselessLeaf,UselessParent,DisableBaselineAlignment,TooManyViews,HardcodedText" tools:targetApi="31" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToOutline="true">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_bg_glass" android:scaleType="fitXY" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/w_tint" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_shape" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/w_sheen" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_sheen" android:scaleType="fitXY" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/w_shade" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_shade" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no" />
+<ViewFlipper android:id="@+id/w_flipper" android:layout_width="match_parent" android:layout_height="match_parent" android:inAnimation="@anim/widget_fade_in" android:outAnimation="@anim/widget_fade_out" android:animateFirstView="true">
+<LinearLayout android:id="@+id/w_p0" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="11dp">
+<LinearLayout android:id="@+id/w_head_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<FrameLayout android:layout_width="26dp" android:layout_height="26dp">
+<ImageView android:id="@+id/w_well_bg_0" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_well" android:scaleType="fitXY" android:importantForAccessibility="no"  />
+<ImageView android:id="@+id/w_icon_0" android:layout_width="15dp" android:layout_height="15dp" android:layout_gravity="center" android:src="@drawable/ic_widget_network" android:importantForAccessibility="no" />
+</FrameLayout>
+<TextView android:id="@+id/w_title_0" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/widget_text_secondary" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:layout_marginStart="7dp" />
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+<TextView android:id="@+id/w_hero_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textColor="@color/widget_text" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold"  />
+<TextView android:id="@+id/w_caption_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/widget_text_secondary" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginTop="2dp" />
+</LinearLayout>
+<LinearLayout android:id="@+id/w_p1" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="11dp">
+<LinearLayout android:id="@+id/w_head_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<FrameLayout android:layout_width="26dp" android:layout_height="26dp">
+<ImageView android:id="@+id/w_well_bg_1" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_well" android:scaleType="fitXY" android:importantForAccessibility="no"  />
+<ImageView android:id="@+id/w_icon_1" android:layout_width="15dp" android:layout_height="15dp" android:layout_gravity="center" android:src="@drawable/ic_widget_network" android:importantForAccessibility="no" />
+</FrameLayout>
+<TextView android:id="@+id/w_title_1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/widget_text_secondary" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:layout_marginStart="7dp" />
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+<TextView android:id="@+id/w_hero_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textColor="@color/widget_text" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold"  />
+<TextView android:id="@+id/w_caption_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/widget_text_secondary" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginTop="2dp" />
+</LinearLayout>
+</ViewFlipper>
+</FrameLayout>
