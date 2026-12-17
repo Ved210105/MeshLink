@@ -1,5 +1,7 @@
 # MeshLink
 
+[![CI](https://github.com/Ved210105/MeshLink/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ved210105/MeshLink/actions/workflows/ci.yml)
+
 **An encrypted, serverless device mesh for macOS, Windows 11 and Android.**
 No cloud, no account, no server: your Mac, Windows PC, Android phone and Android tablet talk to each
 other directly over the local network, and every link is end-to-end encrypted.

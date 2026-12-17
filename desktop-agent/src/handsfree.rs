@@ -48,6 +48,10 @@ pub struct GatewayInfo {
 /// Raw events from the platform HFP stack and the bridge's own timers (delivered on the UI
 /// thread via the event loop).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(
+    not(any(target_os = "macos", target_os = "windows")),
+    expect(dead_code, reason = "native adapters only run on macOS and Windows")
+)]
 pub enum HfpEvent {
     /// Service-level connection result; `code` is the OS status (0 = success).
     Connected {
