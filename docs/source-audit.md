@@ -16,14 +16,19 @@ Line numbers refer to this change in tracked Rust and Kotlin files.
 - `android-app/app/src/main/java/uniffi/meshlink_ffi/meshlink_ffi.kt:2474`
 - `core-protocol/crates/meshlink-engine/src/session.rs:2656`
 
-## Conditional dead code allowances
+## Conditional dead code allowances and expectations
 
 - `desktop-agent/src/dib.rs:9`
-- `desktop-agent/src/handsfree.rs:58`
-- `desktop-agent/src/handsfree.rs:66`
-- `desktop-agent/src/handsfree.rs:69`
-- `desktop-agent/src/tray.rs:27`
-- `desktop-agent/src/tray.rs:69`
+- `desktop-agent/src/handsfree.rs:53`
+- `desktop-agent/src/handsfree.rs:62`
+- `desktop-agent/src/handsfree.rs:70`
+- `desktop-agent/src/handsfree.rs:73`
+- `desktop-agent/src/platform/mod.rs:19`
+- `desktop-agent/src/tray.rs:15`
+- `desktop-agent/src/tray.rs:31`
+- `desktop-agent/src/tray.rs:54`
+- `desktop-agent/src/tray.rs:68`
+- `desktop-agent/src/tray.rs:81`
 - `desktop-agent/src/ui/mod.rs:136`
 
 ## Clippy allowances
