@@ -2,41 +2,21 @@
 
 [![CI](https://github.com/Ved210105/MeshLink/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ved210105/MeshLink/actions/workflows/ci.yml)
 
-**An encrypted, serverless device mesh for macOS, Windows 11 and Android.**
-No cloud, no account, no server: your Mac, Windows PC, Android phone and Android tablet talk to each
-other directly over the local network, and every link is end-to-end encrypted.
+MeshLink shares clipboard text and images between paired devices on a local network.
+The desktop agent targets Apple Silicon Macs and x86_64 Windows 11 PCs. The Android
+app runs on phones and tablets.
 
-![MeshLink desktop hub on macOS: connection status, quick actions and the device roster](docs/screenshots/meshlink-desktop-hub.png)
+![MeshLink desktop hub on macOS](docs/screenshots/meshlink-desktop-hub.png)
 
-<sub>Desktop hub on macOS (egui, dark theme). Android phone and tablet screenshots coming soon.</sub>
+## How it works
 
-## What it does
+Devices discover peers with mDNS. QR pairing uses Noise `XXpsk3`, and paired
+devices reconnect using Noise `IK`. The Rust engine carries encrypted messages
+over TCP. Android calls the same engine through UniFFI.
 
-- **Shared clipboard** across all four devices: text and images, with history, thumbnails and
-  one-click re-copy.
-- **Calls and SMS from the desktop**: answer or decline phone calls, send a "busy" SMS or a reply.
-- **Notification mirroring** with one-time-password detection, so login codes can be copied on the desktop.
-- **One-tap phone hotspot**: when the laptop is off Wi-Fi, a signed Bluetooth LE command wakes the
-  phone, which starts a Wi-Fi Direct group and sends the join details back, encrypted.
-- **QR pairing**: a 120-second pairing code using a Noise `XXpsk3` handshake.
-- **Adaptive UI**: phone and tablet layouts on Android (Material 3), and a tray app with a hub window on desktop.
-
-## Architecture
-
-```
- macOS agent (Rust) ◀──Noise/TCP──▶ Windows agent (Rust) ◀──Noise/TCP──▶ Android phone (Kotlin + Rust .so)
-          ▲                                   ▲                                      ▲
-          └────────────── Noise/TCP ──────────┴──────── Android tablet (Kotlin + Rust .so) ◀── BLE wake
- Discovery: mDNS  _meshlink._tcp.local      Off-LAN: BLE GATT wake → phone hosts a P2P group
-```
-
-- **One protocol implementation, in Rust, everywhere.** `core-protocol` (framing, crypto, session
-  engine) compiles into the desktop agents and into Android as a native library via UniFFI. Kotlin is
-  only a thin adapter to Android APIs, so there are never two wire implementations drifting apart.
-- **TCP + Noise (AES-256-GCM)** rather than QUIC for v1. The framing is transport-agnostic.
-- **Mobile platform limits are designed around, not fought.** It uses sanctioned Android paths (Quick
-  Settings tile, share target, notification `RemoteInput`, Wi-Fi Direct), and privileged modes (ADB
-  helper) are opt-in.
+The desktop hub includes clipboard history, file transfers and mirrored Android
+notifications. Phone features include call controls and SMS. Availability depends
+on Android permissions and the app flavor.
 
 | Crate / module | Role |
 |---|---|
@@ -51,7 +31,9 @@ The full design is in [ARCHITECTURE_PLAN.md](ARCHITECTURE_PLAN.md).
 
 ## Measured performance
 
-Measured on real hardware with release builds. Method and raw numbers are in [`docs/measurements`](docs/measurements).
+These are results from **2026-11-24**. The [macOS follow-up](docs/measurements/2026-11-24-idle-footprint.md)
+compares two builds with the popup closed. The [sync report](docs/measurements/2026-11-24-sync-fix.md)
+records Android measurements, Windows binary size and clipboard tests.
 
 | Target | Metric | Budget | Measured |
 |---|---|---|---|
@@ -62,23 +44,36 @@ Measured on real hardware with release builds. Method and raw numbers are in [`d
 | Android service (Galaxy Tab S9 FE, 1 peer) | total PSS | ≤ 35 MB | 24.0 MB |
 | Android APK (arm64-v8a, release, R8) | size | ≤ 10 MB | 4.7 MB |
 
+## Known limitations
+
+- The sync report covers a Mac, Galaxy S23 Ultra and Galaxy Tab S9 FE. Windows runtime
+  behavior and four-device sync still need testing on hardware.
+- The macOS CPU sample used one peer. Four-peer idle load and the 8K screenshot
+  memory peak remain unmeasured.
+- Silent Android clipboard sync can require renewed log access after an update.
+  The Play and Full builds have different permissions.
+
 ## Build
 
-See [SETUP_GUIDE.md](SETUP_GUIDE.md). Quick check:
+Use the Rust toolchain pinned in `rust-toolchain.toml`. From the workspace root:
 
-```bash
+```sh
 cargo test --workspace
 cargo build --release -p meshlink-agent
 ```
 
-Android release signing reads `android-app/keystore.properties` (not in git) or the environment
-variables `MESHLINK_KEYSTORE`, `MESHLINK_STORE_PASSWORD`, `MESHLINK_KEY_ALIAS` and `MESHLINK_KEY_PASSWORD`.
-Prebuilt binaries are published on the Releases page.
+For Android, use JDK 21 and Android SDK platform 34. The debug build uses the
+checked-in native libraries and needs no release credentials.
 
-## How it was built
+```sh
+cd android-app
+./gradlew :app:assembleFullDebug
+```
 
-Designed and built by Ved Suthar, with CLI coding agents used in parallel for implementation and
-review. [`AGENTS.md`](AGENTS.md) holds the agent instructions and budgets.
+See the [setup guide](SETUP_GUIDE.md) for native builds and device setup.
+For release signing, use a local `android-app/keystore.properties` or
+`MESHLINK_KEYSTORE`, `MESHLINK_STORE_PASSWORD`, `MESHLINK_KEY_ALIAS` and
+`MESHLINK_KEY_PASSWORD`. Keep keys and passwords out of Git.
 
 ## License
 
