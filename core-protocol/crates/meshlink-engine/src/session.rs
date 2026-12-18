@@ -2653,7 +2653,7 @@ mod tests {
 
     /// Throughput of the encrypted file path on localhost (run with `--release --ignored`).
     #[tokio::test(flavor = "current_thread")]
-    #[ignore]
+    #[ignore = "256 MiB loopback benchmark, run explicitly in release mode"]
     async fn file_transfer_throughput() {
         let base = std::env::temp_dir().join(format!("meshlink-tp-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);

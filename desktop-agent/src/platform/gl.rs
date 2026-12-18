@@ -70,8 +70,7 @@ pub fn create_gl_window(
     use winit::dpi::LogicalSize;
 
     let title = opts.title;
-    #[allow(unused_mut)]
-    let mut attrs = Window::default_attributes()
+    let attrs = Window::default_attributes()
         .with_title(title)
         .with_inner_size(LogicalSize::new(opts.width, opts.height))
         .with_min_inner_size(LogicalSize::new(opts.min_width, opts.min_height))
@@ -79,13 +78,15 @@ pub fn create_gl_window(
         .with_maximized(opts.maximized)
         .with_transparent(opts.transparent);
     #[cfg(target_os = "macos")]
-    if opts.unified_titlebar {
+    let attrs = if opts.unified_titlebar {
         use winit::platform::macos::WindowAttributesExtMacOS;
-        attrs = attrs
+        attrs
             .with_titlebar_transparent(true)
             .with_title_hidden(true)
-            .with_fullsize_content_view(true);
-    }
+            .with_fullsize_content_view(true)
+    } else {
+        attrs
+    };
 
     let raw_display = event_loop
         .display_handle()
