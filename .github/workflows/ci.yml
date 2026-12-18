@@ -30,3 +30,6 @@ jobs:
           java-version: '21'
       - run: ./gradlew :app:assembleFullDebug
         working-directory: android-app
+      - name: Assemble unsigned release without signing secrets
+        run: ./gradlew :app:assembleFullRelease
+        working-directory: android-app

@@ -34,13 +34,19 @@ android {
             val props = Properties()
             val propsFile = rootProject.file("keystore.properties")
             if (propsFile.exists()) propsFile.inputStream().use { props.load(it) }
-            fun secret(key: String, env: String): String? = props.getProperty(key) ?: System.getenv(env)
+            fun secret(key: String, env: String): String? =
+                props.getProperty(key)?.takeIf { it.isNotBlank() }
+                    ?: System.getenv(env)?.takeIf { it.isNotBlank() }
+
             val ks = rootProject.file(secret("storeFile", "MESHLINK_KEYSTORE") ?: "meshlink-release.jks")
-            if (ks.exists()) {
+            val storePass = secret("storePassword", "MESHLINK_STORE_PASSWORD")
+            val keyPass = secret("keyPassword", "MESHLINK_KEY_PASSWORD")
+            // A file alone is insufficient. Keep local and CI release builds unsigned.
+            if (ks.isFile && storePass != null && keyPass != null) {
                 storeFile = ks
-                storePassword = secret("storePassword", "MESHLINK_STORE_PASSWORD")
+                storePassword = storePass
                 keyAlias = secret("keyAlias", "MESHLINK_KEY_ALIAS") ?: "meshlink"
-                keyPassword = secret("keyPassword", "MESHLINK_KEY_PASSWORD")
+                keyPassword = keyPass
             }
         }
     }
